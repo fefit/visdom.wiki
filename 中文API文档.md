@@ -4,7 +4,7 @@ Cargo.toml
 
 ```toml
 [depedencies]
-visdom = {git = "https://github.com/fefit/visdom", tag = "v0.0.4", version = "0.0.4"}
+visdom = {git = "https://github.com/fefit/visdom", tag = "v0.0.5", version = "0.0.5"}
 ```
 
 main.rs
@@ -64,8 +64,8 @@ let texts = lis.map(|_index, ele|{
 ### 选择器操作
 
 | 选择器方法                 | 说明                                           |              备注              |
-| :------------------------------- | :--------------------------------------------- | :----------------------------: |
-| <b>`find`</b>(selector: &str)     | 查找匹配选择器的子孙元素                       | 可参见 jQuery 文档 |
+| :------------------------------- | :--------------------------------------------- | :---------------------------- |
+| <b>`find`</b>(selector: &str)     | 查找匹配选择器的子孙元素                       | 多选择器情况下可能需要 `sort` 方法 |
 | <b>`filter`</b>(selector: &str)   | 筛选出匹配选择器的元素                         |                                |
 | <b>`filter_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)   | 根据闭包方法返回的值，true则包含，false将被排除                         |       对应filter方法参数为函数的形式                         |
 | <b>`filter_in`</b>(node_list: &NodeList)   | 在node_list中的元素将被包含，否则被排除                         |   对应filter方法参数为集合的形式                             |
@@ -94,11 +94,12 @@ let texts = lis.map(|_index, ele|{
 ### 辅助方法
 
 | 辅助方法                 | 说明                                           |              备注              |
-| :------------------------------- | :--------------------------------------------- | :----------------------------: |
+| :------------------------------- | :--------------------------------------------- | :---------------------------- |
 | <b>`length`</b>()                | 元素集合长度                                   |                                |
 | <b>`is_empty`</b>()              | 元素集合是否为空                               |                                |
-| <b>`for_each`</b>(&#124;index: usize, ele: &mut BoxDynNode&#124; -> bool)              |  对每个元素进行遍历，当返回值为false时停止遍历                              |                                |
-| <b>`map`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> T)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |
+| <b>`for_each`</b>(&#124;index: usize, ele: &mut BoxDynNode&#124; -> bool)              |  对每个元素进行遍历，当返回值为false时停止遍历                              |   如果你喜欢简短写法，使用 `each` 也是一样的                             | 
+| <b>`map`</b>&lt;T&gt;(&#124;index: usize, ele: &BoxDynNode&#124; -> Vec&lt;T&gt;)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |
+| <b>`sort`</b>()              |  对所有元素按照文档出现顺序进行排序                             |      在使用`find(".a,.b")`的多选择器情况，如果.a和.b分别查到的元素在文档中不是顺序出现的，而你又需要保持文档顺序的话，可以使用该方法排序，排序操作比较消耗性能，应该只在的确需要的情况下使用。                          |
 
 ### 支持选择器
 
@@ -140,10 +141,11 @@ let texts = lis.map(|_index, ele|{
 ### 属性操作
 
 | 属性方法                                               | 说明                                                                 | 备注 |
-| :----------------------------------------------------- | :------------------------------------------------------------------- | :--: |
-| <b>`attr`</b>(attr_name: &str) -> IAttrValue                         | 获取属性                                                             |  值为 `IAttrValue` 枚举类型    |
+| :----------------------------------------------------- | :------------------------------------------------------------------- | :-- |
+| <b>`attr`</b>(attr_name: &str) -> Option&lt;IAttrValue&gt;                         | 获取属性                                                             |  值为 Option<`IAttrValue`> 枚举类型，`IAttrValue` 自身具备`is_true()`,`is_str(&str)`及`to_list()`等方法    |
 | <b>`set_attr`</b>(attr_name: &str, value: Option<&str>) | 设置属性值，当 value 为 None 时，表示设置布尔 true，没有字符串属性值 |      |
 | <b>`remove_attr`</b>(attr_name: &str)                   | 删除属性                                                             |      |
+| <b>`has_class`</b>(class_name: &str)                    | 判断元素中是否至少有一个元素包含 class 类名，多个 class 用空格隔开                               |      |
 | <b>`add_class`</b>(class_name: &str)                    | 增加 class 类名，多个 class 用空格隔开                               |      |
 | <b>`remove_class`</b>(class_name: &str)                 | 删除 class 类名                                                      |      |
 | <b>`toggle_class`</b>(class_name: &str)                 | 切换 class 类名，存在则删除，不存在则添加                            |      |
@@ -172,6 +174,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`before`</b>(nodes: &mut NodeList)     | 同上，但交换参数与调用者                 |      |
 | <b>`remove`</b>()                         | 删除节点，删除后持有的变量将不能再使用   |      |
 | <b>`empty`</b>()                         | 清空节点内所有子元素   |      |
+
 #### 示例代码
 
 ```rust
