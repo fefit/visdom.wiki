@@ -4,16 +4,16 @@ Cargo.toml
 
 ```toml
 [depedencies]
-visdom = {git = "https://github.com/fefit/visdom", tag = "v0.0.6", version = "0.0.6"}
+visdom = {git = "https://github.com/fefit/visdom", tag = "v0.0.7", version = "0.0.7"}
 ```
 
 main.rs
 
 ```rust
 use visdom::Vis;
-use ntree::selector::interface::KindError
+use std::error::Error;
 
-fn main()-> Result<(), KindError>{
+fn main()-> Result<(), Box<dyn Error>>{
   let html = r##"
     <Doctype html>
     <html>
@@ -33,20 +33,25 @@ fn main()-> Result<(), KindError>{
   "##;
   // load html
   let nodes = Vis::load(html)?;
-  let lis = nodes.find("#header li")?;
-  println!("{}", lis.text());
+  let lis_text = nodes.find("#header li").text();
+  println!("{}", lis_text);
   // 将输出 "Hello,VisDom"
 }
 ```
 ## Vis
 
-静态方法：`load(html: &str)`
+静态方法：`load(html: &str) -> Result<NodeList, Box<dyn Error>>`
     
-    加载html文档为document文档节点
+    加载html文档字符串为NodeList元素集合，如果后续对集合的选择器操作中有selector参数错误，错误将不会被捕获，要想捕获错误，请使用`load_catch`方法。
 
-静态方法：`dom(ele: &BoxDynNode)`
+静态方法：`load_catch(html: &str, handle: Box<dyn Fn(Box<dyn Error>)>) -> NodeList`
+    
+    加载html文档字符串为NodeList元素集合，同时设置错误处理方法`handle`，如果你希望在html解析错误、选择器方法中selector书写不正确的情况下能统一被处理，可以使用该方式加载。
 
-    将一个ele元素转换为NodeList节点，主要用于在以上带回调方法参数的方法中
+静态方法：`dom(ele: &BoxDynNode) -> NodeList`
+
+    将一个ele元素转换为NodeList元素集合，主要用于在API中带回调方法参数的方法中，ele元素上自带了INodeTrait实现的方法<在ntree中可查看>，如果不需要做一些复杂的查找操作等，你将不需要使用该方法，该方法会复制ele节点。
+
 示例：
 ```rust
 // 接以上示例
