@@ -164,7 +164,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`html`</b>()                 | 获取第一个元素的 html 文档内容                  |      |
 | <b>`set_html`</b>(content: &str) | 设置元素的子节点为 content 解析后的子节点       |      |
 | <b>`outer_html`</b>()           | 获取第一个元素的 html 文档内容，包含节点本身    |      |
-| <b>`texts(limit_depth: u32)`</b>()           | 获取元素的文本内容，limit_depth设置允许递归层次，0为不限制    |      |
+| <b>`texts`</b>(limit_depth: u32)           | 获取元素的文本内容，limit_depth设置允许递归层次，0为不限制    |      |
 ### 节点操作
 
 | dom 节点操作方法                          | 说明                                     | 备注 |
