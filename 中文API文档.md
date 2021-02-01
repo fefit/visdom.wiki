@@ -64,12 +64,13 @@ let texts = lis.map(|_index, ele|{
 ```
 ## API
 
-以下 API 接口由 [ntree](https://github.com/fefit/ntree) 接口库实现，`xxx_by,for_each,map` 方法等的回调参数中BoxDynNode具备的方法可以从库中查看。
+以下 API 接口由 [ntree](https://github.com/fefit/ntree) 接口库实现，调用对象为`Elements`元素集合。`xxx_by,for_each,map` 方法等的回调参数中`BoxDynElement`,`BoxDynText`具备的方法可以从库中查看。
 
 ### 选择器操作
 
 | 选择器方法                 | 说明                                           |              备注              |
 | :------------------------------- | :--------------------------------------------- | :---------------------------- |
+| 除`is_`开头的方法，以下方法返回值也为`Elements`元素集合 |                          |                  |
 | <b>`find`</b>(selector: &str)     | 查找匹配选择器的子孙元素                       | 多选择器情况下可能需要 `sort` 方法 |
 | <b>`filter`</b>(selector: &str)   | 筛选出匹配选择器的元素                         |                                |
 | <b>`filter_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)   | 根据闭包方法返回的值，true则包含，false将被排除                         |       对应filter方法参数为函数的形式                         |
@@ -77,12 +78,12 @@ let texts = lis.map(|_index, ele|{
 | <b>`not`</b>(selector: &str)      | 排除匹配选择器的元素                           |                                |
 | <b>`not_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)   | 根据闭包方法返回的值，true则被排除，false则包含                         |        对应not方法参数为函数的形式                        |
 | <b>`not_in`</b>(node_list: &NodeList)   | 在node_list中的元素将被排除，否则包含                         |        对应not方法参数为集合的形式                        |
-| <b>`is`</b>(selector: &str)       | 判断是否有一个元素匹配选择器                   |                                |
-| <b>`is_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)   | 根据闭包方法返回的值，有任意一个为true则返回true | 对应is方法参数为函数的形式 |
-| <b>`is_in`</b>(node_list: &NodeList)   | 有任意一个元素包含在node_list中，则返回true                         |  对应is方法参数为集合的形式                              |
-| <b>`is_all`</b>(selector: &str)       | 判断是否所有元素都匹配选择器                   |   库额外提供方法                             |
-| <b>`is_all_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)   | 根据闭包方法返回的值，全部为true则返回true，否则false | is_all方法参数为函数的形式 |
-| <b>`is_all_in`</b>(node_list: &NodeList)   | 所有元素都包含在node_list中，则返回true，否则为false                         |   is_all方法参数为集合的形式                             |
+| <b>`is`</b>(selector: &str)->bool       | 判断是否有一个元素匹配选择器                   |                                |
+| <b>`is_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)->bool   | 根据闭包方法返回的值，有任意一个为true则返回true | 对应is方法参数为函数的形式 |
+| <b>`is_in`</b>(node_list: &NodeList)->bool   | 有任意一个元素包含在node_list中，则返回true                         |  对应is方法参数为集合的形式                              |
+| <b>`is_all`</b>(selector: &str)->bool       | 判断是否所有元素都匹配选择器                   |   库额外提供方法                             |
+| <b>`is_all_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)->bool   | 根据闭包方法返回的值，全部为true则返回true，否则false | is_all方法参数为函数的形式 |
+| <b>`is_all_in`</b>(node_list: &NodeList)->bool   | 所有元素都包含在node_list中，则返回true，否则为false                         |   is_all方法参数为集合的形式                             |
 | <b>`has`</b>(selector: &str)   | 筛选出子级元素中包含匹配选择器的元素 |  |
 | <b>`has_in`</b>(node_list: &NodeList)   | 筛选出有子级元素包含在node_list中的元素  |      |
 | <b>`children`</b>(selector: &str) | 从子元素开始，查找匹配选择器的元素             |                                |
@@ -100,13 +101,13 @@ let texts = lis.map(|_index, ele|{
 
 | 辅助方法                 | 说明                                           |              备注              |
 | :------------------------------- | :--------------------------------------------- | :---------------------------- |
-| <b>`length`</b>()                | 元素集合长度                                   |                                |
-| <b>`is_empty`</b>()              | 元素集合是否为空                               |                                |
+| <b>`length`</b>()->usize                | 返回元素集合长度                                   |                                |
+| <b>`is_empty`</b>()->bool              | 判断元素集合是否为空                               |                                |
 | <b>`for_each`</b>(&#124;index: usize, ele: &mut BoxDynNode&#124; -> bool)              |  对每个元素进行遍历，当返回值为false时停止遍历                              |   如果你喜欢简短写法，使用 `each` 也是一样的                             | 
 | <b>`map`</b>&lt;T&gt;(&#124;index: usize, ele: &BoxDynNode&#124; -> Vec&lt;T&gt;)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |
 | <b>`sort`</b>()              |  对所有元素按照文档出现顺序进行排序                             |      在使用`find(".a,.b")`的多选择器情况，如果.a和.b分别查到的元素在文档中不是顺序出现的，而你又需要保持文档顺序的话，可以使用该方法排序，排序操作比较消耗性能，应该只在的确需要的情况下使用。                          |
 
-### 支持选择器
+### selector参数支持的选择器
 
 | 选择器                                 | 说明                                                                                                                         |                   备注                    |
 | :------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------: |
@@ -147,10 +148,11 @@ let texts = lis.map(|_index, ele|{
 
 | 属性方法                                               | 说明                                                                 | 备注 |
 | :----------------------------------------------------- | :------------------------------------------------------------------- | :-- |
+| 没有标明返回值的，均返回`Elements`元素集合自身，可以进一步链式调用 |  | |
 | <b>`attr`</b>(attr_name: &str) -> Option&lt;IAttrValue&gt;                         | 获取属性                                                             |  值为 Option<`IAttrValue`> 枚举类型，`IAttrValue` 自身具备`is_true()`,`is_str(&str)`及`to_list()`等方法    |
 | <b>`set_attr`</b>(attr_name: &str, value: Option<&str>) | 设置属性值，当 value 为 None 时，表示设置布尔 true，没有字符串属性值 |      |
 | <b>`remove_attr`</b>(attr_name: &str)                   | 删除属性                                                             |      |
-| <b>`has_class`</b>(class_name: &str)                    | 判断元素中是否至少有一个元素包含 class 类名，多个 class 用空格隔开                               |      |
+| <b>`has_class`</b>(class_name: &str) -> bool                    | 判断元素中是否至少有一个元素包含 class 类名，多个 class 用空格隔开                               |      |
 | <b>`add_class`</b>(class_name: &str)                    | 增加 class 类名，多个 class 用空格隔开                               |      |
 | <b>`remove_class`</b>(class_name: &str)                 | 删除 class 类名                                                      |      |
 | <b>`toggle_class`</b>(class_name: &str)                 | 切换 class 类名，存在则删除，不存在则添加                            |      |
@@ -159,12 +161,12 @@ let texts = lis.map(|_index, ele|{
 
 | 文本方法                        | 说明                                            | 备注 |
 | :------------------------------ | :---------------------------------------------- | :--: |
-| <b>`text`</b>()                 | 获取所有元素的文本内容，实体将会自动 decode     |      |
+| <b>`text`</b>()->&str                | 获取所有元素的文本内容，实体将会自动 decode     |      |
 | <b>`set_text`</b>(content: &str) | 设置元素的内容为 content 文本<自动 encode 实体> |      |
-| <b>`html`</b>()                 | 获取第一个元素的 html 文档内容                  |      |
+| <b>`html`</b>()->&str                 | 获取第一个元素的 html 文档内容                  |      |
 | <b>`set_html`</b>(content: &str) | 设置元素的子节点为 content 解析后的子节点       |      |
-| <b>`outer_html`</b>()           | 获取第一个元素的 html 文档内容，包含节点本身    |      |
-| <b>`texts`</b>(limit_depth: u32)           | 获取元素的文本内容，limit_depth设置允许递归层次，0为不限制    |      |
+| <b>`outer_html`</b>()->&str           | 获取第一个元素的 html 文档内容，包含节点本身    |      |
+| <b>`texts`</b>(limit_depth: u32)-> Texts           | 获取元素的文本内容，limit_depth设置允许递归层次，0为不限制    |      |
 ### 节点操作
 
 | dom 节点操作方法                          | 说明                                     | 备注 |
