@@ -4,7 +4,7 @@ Cargo.toml
 
 ```toml
 [depedencies]
-visdom = "0.0.8"
+visdom = "0.0.9"
 ```
 
 main.rs
@@ -89,11 +89,15 @@ let texts = lis.map(|_index, ele|{
 | <b>`children`</b>(selector: &str) | 从子元素开始，查找匹配选择器的元素             |                                |
 | <b>`parent`</b>(selector: &str)   | 从父元素开始，查找匹配选择器的元素             |                                |
 | <b>`parents`</b>(selector: &str)  | 从父元素及祖先元素开始，查找匹配选择器的元素   |                                |
+| <b>`parents_until`</b>(selector: &str, filter: &str, contains: bool) | 从父元素向祖先元素一步步往上查找，遇到匹配到`selector`的父元素或祖先元素时停止查找，当contains为true时，匹配到的元素也包含在查找到的元素集合内；当`filter`参数不为空时，会使用`filter`对所有查找到的元素进行筛选。   |  
+| <b>`closest`</b>(selector: &str) | 从自身开始向父元素及祖先元素一步步向上查找，当找到匹配到的元素即停止查找，返回匹配到的第一个元素。   | 
 | <b>`siblings`</b>(selector: &str) | 从兄弟元素开始，查找匹配选择器的元素           |                                |
 | <b>`next`</b>(selector: &str)     | 从后一个紧挨兄弟元素开始，查找匹配选择器的元素 |                                |
 | <b>`next_all`</b>(selector: &str) | 从后面所有兄弟元素开始，查找匹配选择器的元素   |                                |
+| <b>`next_until`</b>(selector: &str, filter: &str, contains: bool) | 从后面兄弟元素向后开始查找，遇到匹配`selector`时停止查找，当contains为true时，匹配到的元素也包含在查找到的元素集合内；当`filter`参数不为空时，会使用`filter`对所有查找到的元素进行筛选。   |                                |
 | <b>`prev`</b>(selector: &str)     | 从前一个紧挨兄弟元素开始，查找匹配选择器的元素 |                                |
 | <b>`prev_all`</b>(selector: &str) | 从前面所有兄弟元素开始，查找匹配选择器的元素   |                                |
+| <b>`prev_until`</b>(selector: &str, filter: &str, contains: bool) | 从前面兄弟元素向前开始查找，遇到匹配`selector`时停止查找，当contains为true时，匹配到的元素也包含在查找到的元素集合内；当`filter`参数不为空时，会使用`filter`对所有查找到的元素进行筛选。   |   
 | <b>`eq`</b>(index: usize)         | 获取元素列表中第 index 个                      |                                |
 | <b>`slice`</b>(range: Range)         | 获取某段范围内元素                      | 如：slice(0..=2)，表示前三个元素                               |
 
