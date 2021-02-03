@@ -175,13 +175,13 @@ let texts = lis.map(|_index, ele|{
 
 | dom 节点操作方法                          | 说明                                     | 备注 |
 | :---------------------------------------- | :--------------------------------------- | :--: |
-| <b>`append`</b>(nodes: &NodeList)         | 将所有节点插入节点子元素最后<BeforeEnd>  |      |
+| <b>`append`</b>(nodes: &mut NodeList)         | 将所有节点插入节点子元素最后<BeforeEnd>  |      |
 | <b>`append_to`</b>(nodes: &mut NodeList)  | 同上，但交换参数与调用者                 |      |
 | <b>`prepend`</b>(nodes: &mut NodeList)    | 将所有节点插入节点子元素开始<AfterStart> |      |
 | <b>`prepend_to`</b>(nodes: &mut NodeList) | 同上，但交换参数与调用者                 |      |
-| <b>`insert_after`</b>(nodes: &NodeList)   | 将所有节点插入该元素之后<AfterEnd>       |      |
+| <b>`insert_after`</b>(nodes: &mut NodeList)   | 将所有节点插入该元素之后<AfterEnd>       |      |
 | <b>`after`</b>(nodes: &mut NodeList)      | 同上，但交换参数与调用者                 |      |
-| <b>`insert_before`</b>(nodes: &NodeList)  | 将所有节点插入该元素之前<BeforeStart>    |      |
+| <b>`insert_before`</b>(nodes: &mut NodeList)  | 将所有节点插入该元素之前<BeforeStart>    |      |
 | <b>`before`</b>(nodes: &mut NodeList)     | 同上，但交换参数与调用者                 |      |
 | <b>`remove`</b>()                         | 删除节点，删除后持有的变量将不能再使用   |      |
 | <b>`empty`</b>()                         | 清空节点内所有子元素   |      |
@@ -196,10 +196,10 @@ let html = r##"
   </div>
 "##;
 let root = Vis::load(html)?;
-let child = root.find(".child")?;
+let mut child = root.find(".child")?;
 let mut container = root.find("#container")?;
 // 将child元素插入到container子元素最后
-container.append(&child);
+container.append(&mut child);
 // 代码将变成
 /*
 <div id="container">
@@ -207,8 +207,8 @@ container.append(&child);
   <div class="second-child"></div>
 </div>
 */
-let third_child = Vis::load(r##"<div class="third-child"></div>"##)?;
-container.append(&third_child);
+let mut third_child = Vis::load(r##"<div class="third-child"></div>"##)?;
+container.append(&mut third_child);
 // 代码将变成
 /*
 <div id="container">
