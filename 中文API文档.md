@@ -50,7 +50,7 @@ fn main()-> Result<(), Box<dyn Error>>{
 
 静态方法：`dom(ele: &BoxDynNode) -> NodeList`
 
-    将一个ele元素转换为NodeList元素集合，主要用于在API中带回调方法参数的方法中，ele元素上自带了INodeTrait实现的方法<在ntree中可查看>，如果不需要做一些复杂的查找操作等，你将不需要使用该方法，该方法会复制ele节点。
+    将一个ele元素转换为NodeList元素集合，主要用于在API中带回调方法参数的方法中，ele元素上自带了INodeTrait实现的方法<在mesdoc中可查看>，如果不需要做一些复杂的查找操作等，你将不需要使用该方法，该方法会复制ele节点。
 
 示例：
 ```rust
@@ -60,11 +60,11 @@ let texts = lis.map(|_index, ele|{
 	return String::from(ele.text());
 });
 // 则texts为Vec<String>, ["Hello,", "Vis", "Dom"]
-// 没有被包装的ele元素具备的方法可以查看ntree接口方法
+// 没有被包装的ele元素具备的方法可以查看mesdoc接口方法
 ```
 ## API
 
-以下 API 接口由 [ntree](https://github.com/fefit/ntree) 接口库实现，调用对象为`Elements`元素集合。`xxx_by,for_each,map` 方法等的回调参数中`BoxDynElement`,`BoxDynText`具备的方法可以从库中查看。
+以下 API 接口由 [mesdoc](https://github.com/fefit/mesdoc) 接口库实现，调用对象为`Elements`元素集合。`xxx_by,for_each,map` 方法等的回调参数中`BoxDynElement`,`BoxDynText`具备的方法可以从库中查看。
 
 ### 选择器操作
 
