@@ -4,7 +4,7 @@ Cargo.toml
 
 ```toml
 [depedencies]
-visdom = "0.0.9"
+visdom = "0.0.10"
 ```
 
 main.rs
@@ -190,16 +190,16 @@ let texts = lis.map(|_index, ele|{
 
 ```rust
 let html = r##"
+  <div class="second-child"></div>
   <div id="container">
     <div class="first-child"></div>
-    <div class="second-child"></div>
   </div>
 "##;
 let root = Vis::load(html)?;
-let mut child = root.find(".child")?;
-let mut container = root.find("#container")?;
+let mut container = root.find("#container");
+let mut second_child = root.find(".second_child");
 // 将child元素插入到container子元素最后
-container.append(&mut child);
+container.append(&mut second_child);
 // 代码将变成
 /*
 <div id="container">
