@@ -71,7 +71,7 @@ let texts = lis.map(|_index, ele|{
 | 选择器方法                 | 说明                                           |              备注              |
 | :------------------------------- | :--------------------------------------------- | :---------------------------- |
 | 除`is_`开头的方法，以下方法返回值也为`Elements`元素集合 |                          |                  |
-| <b>`find`</b>(selector: &str)     | 查找匹配选择器的子孙元素                       | 多选择器情况下可能需要 `sort` 方法 |
+| <b>`find`</b>(selector: &str)     | 查找匹配选择器的子孙元素                       | |
 | <b>`filter`</b>(selector: &str)   | 筛选出匹配选择器的元素                         |                                |
 | <b>`filter_by`</b>(&#124;index: usize, ele: &BoxDynNode&#124; -> bool)   | 根据闭包方法返回的值，true则包含，false将被排除                         |       对应filter方法参数为函数的形式                         |
 | <b>`filter_in`</b>(node_list: &NodeList)   | 在node_list中的元素将被包含，否则被排除                         |   对应filter方法参数为集合的形式                             |
@@ -108,8 +108,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`length`</b>()->usize                | 返回元素集合长度                                   |                                |
 | <b>`is_empty`</b>()->bool              | 判断元素集合是否为空                               |                                |
 | <b>`for_each`</b>(&#124;index: usize, ele: &mut BoxDynNode&#124; -> bool)              |  对每个元素进行遍历，当返回值为false时停止遍历                              |   如果你喜欢简短写法，使用 `each` 也是一样的                             | 
-| <b>`map`</b>&lt;T&gt;(&#124;index: usize, ele: &BoxDynNode&#124; -> Vec&lt;T&gt;)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |
-| <b>`sort`</b>()              |  对所有元素按照文档出现顺序进行排序                             |      在使用`find(".a,.b")`的多选择器情况，如果.a和.b分别查到的元素在文档中不是顺序出现的，而你又需要保持文档顺序的话，可以使用该方法排序，排序操作比较消耗性能，应该只在的确需要的情况下使用。                          |
+| <b>`map`</b>&lt;T&gt;(&#124;index: usize, ele: &BoxDynNode&#124; -> Vec&lt;T&gt;)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |                     
 
 ### selector参数支持的选择器
 
