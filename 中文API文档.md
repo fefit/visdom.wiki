@@ -2,11 +2,6 @@
 
 Cargo.toml
 
-```toml
-[depedencies]
-visdom = "0.0.10"
-```
-
 main.rs
 
 ```rust
@@ -36,6 +31,7 @@ fn main()-> Result<(), Box<dyn Error>>{
   let lis_text = nodes.find("#header li").text();
   println!("{}", lis_text);
   // 将输出 "Hello,VisDom"
+  Ok(())
 }
 ```
 ## Vis
@@ -99,7 +95,10 @@ let texts = lis.map(|_index, ele|{
 | <b>`prev_all`</b>(selector: &str) | 从前面所有兄弟元素开始，查找匹配选择器的元素   |                                |
 | <b>`prev_until`</b>(selector: &str, filter: &str, contains: bool) | 从前面兄弟元素向前开始查找，遇到匹配`selector`时停止查找，当contains为true时，匹配到的元素也包含在查找到的元素集合内；当`filter`参数不为空时，会使用`filter`对所有查找到的元素进行筛选。   |   
 | <b>`eq`</b>(index: usize)         | 获取元素列表中第 index 个                      |                                |
-| <b>`slice`</b>(range: Range)         | 获取某段范围内元素                      | 如：slice(0..=2)，表示前三个元素                               |
+| <b>`first`</b>()         | 获取元素集合的第一个元素，是`eq(0)`的等价形式                      |                                |
+| <b>`last`</b>()         | 获取元素集合的最后一个元素，是`eq(length-1)`的等价形式                      |                                |
+| <b>`slice`</b>(range: Range)         | 获取某段范围内元素                      | 如：slice(0..3)，表示前三个元素                               |
+| <b>`add`</b>(eles: Elements)         | 将当前`Self`集合中包含的元素和`eles`参数集合中的元素合并出一个新的元素集合，注意它不会改变`Self`自身，同时会获取`eles`参数的所有权，eles不能再被使用                      |                                |
 
 ### 辅助方法
 
