@@ -1,3 +1,11 @@
+# Visdom
+
+Visdom 用来解析html文档节点树，并可对节点树采用jquery类似的api来进行操作。API基本和jquery保持一致，除了命名是采用rust中snake-case的方式，代替了jquery使用的camel-case方式。
+
+由于其api与jquery基本类似，所以对于习惯使用jquery的同学非常容易上手。但注意`visdom`并不提供jquery中与渲染、事件等相关的API，因为这些是浏览器为了展现和交互所提供的功能，`visdom`并不提供这样的环境。
+
+`visdom` 针对文本节点实现了一些文本的操作方法，所以用它来实现网页抓取或者防抓取也是十分容易的。
+
 ## 使用方式
 
 Cargo.toml
