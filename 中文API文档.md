@@ -4,7 +4,7 @@ Visdom 用来解析html文档节点树，并可对节点树采用jquery类似的
 
 由于其api与jquery基本类似，所以对于习惯使用jquery的同学非常容易上手。但注意`visdom`并不提供jquery中与渲染、事件等相关的API，因为这些是浏览器为了展现和交互所提供的功能，`visdom`并不提供这样的环境。
 
-`visdom` 针对文本节点实现了一些文本的操作方法，所以用它来实现网页抓取或者防抓取也是十分容易的。
+`visdom` 针对文本节点实现了一些文本的操作方法，所以用它来实现网页抓取或者防抓取也是十分方便的。
 
 ## 使用方式
 
@@ -69,6 +69,21 @@ let texts = lis.map(|_index, ele|{
 ## API
 
 以下 API 接口由 [mesdoc](https://github.com/fefit/mesdoc) 接口库实现，调用对象为`Elements`元素集合。`xxx_by,for_each,map` 方法等的回调参数中`BoxDynElement`,`BoxDynText`具备的方法可以从库中查看。
+### Trait对象方法
+
+| Trait Object                     | Trait          | Inherit    | 文档                                                                                            |
+| :---------------------------- | :------------- | :--------- | :-------------------------------------------------------------------------------------------------- |
+| BoxDynNode                    | INodeTrait     | None       | [INodeTrait Document](https://docs.rs/mesdoc/latest/mesdoc/interface/trait.INodeTrait.html)         |
+| BoxDynElement                 | IElementTrait  | INodeTrait | [IElementTrait Document](https://docs.rs/mesdoc/latest/mesdoc/interface/trait.IElementTrait.html)   |
+| BoxDynText                    | ITextTrait     | INodeTrait | [ITextTrait Document](https://docs.rs/mesdoc/latest/mesdoc/interface/trait.ITextTrait.html)         |
+| Box&lt;dyn IDocumentTrait&gt; | IDocumentTrait | None       | [IDocumentTrait Document](https://docs.rs/mesdoc/latest/mesdoc/interface/trait.IDocumentTrait.html) |
+
+### 集合类型 APIs
+
+| 集合 | 文档                                                                                 |
+| :---------- | :--------------------------------------------------------------------------------------- |
+| Elements    | [Elements Document](https://docs.rs/mesdoc/latest/mesdoc/interface/struct.Elements.html) |
+| Texts       | [Texts Document](https://docs.rs/mesdoc/latest/mesdoc/interface/struct.Texts.html)       |
 
 ### 选择器操作
 
@@ -105,7 +120,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`eq`</b>(index: usize)         | 获取元素列表中第 index 个                      |                                |
 | <b>`first`</b>()         | 获取元素集合的第一个元素，是`eq(0)`的等价形式                      |                                |
 | <b>`last`</b>()         | 获取元素集合的最后一个元素，是`eq(length-1)`的等价形式                      |                                |
-| <b>`slice`</b>(range: Range)         | 获取某段范围内元素                      | 如：slice(0..3)，表示前三个元素                               |
+| <b>`slice`</b><T: RangeBounds>(range: T)         | 获取某段范围内元素                      | 如：slice(..3)，表示前三个元素，slice(1..)表示第一个以后的所有元素                               |
 | <b>`add`</b>(eles: Elements)         | 将当前`Self`集合中包含的元素和`eles`参数集合中的元素合并出一个新的元素集合，注意它不会改变`Self`自身，同时会获取`eles`参数的所有权，eles不能再被使用                      |                                |
 
 ### 辅助方法
@@ -115,7 +130,8 @@ let texts = lis.map(|_index, ele|{
 | <b>`length`</b>()->usize                | 返回元素集合长度                                   |                                |
 | <b>`is_empty`</b>()->bool              | 判断元素集合是否为空                               |                                |
 | <b>`for_each`</b>(&#124;index: usize, ele: &mut BoxDynNode&#124; -> bool)              |  对每个元素进行遍历，当返回值为false时停止遍历                              |   如果你喜欢简短写法，使用 `each` 也是一样的                             | 
-| <b>`map`</b>&lt;T&gt;(&#124;index: usize, ele: &BoxDynNode&#124; -> Vec&lt;T&gt;)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |                     
+| <b>`map`</b>&lt;T&gt;(&#124;index: usize, ele: &BoxDynNode&#124; -> Vec&lt;T&gt;)              |  对每个元素进行遍历，返回回调方法返回值的集合                              |                                |  
+| <b>`document`</b>()              |  当元素集合不为空集的时候，可以用来快速获取document文档节点，通常在执行`Vis::load`后执行该操作                              |                                |                    
 
 ### selector参数支持的选择器
 
@@ -224,3 +240,17 @@ container.append(&mut third_child);
 </div>
 */
 ```
+
+## 依赖
+
+- 选择器及集合操作库：[https://github.com/fefit/mesdoc](https://github.com/fefit/mesdoc)
+- Html解析器：[https://github.com/fefit/rphtml](https://github.com/fefit/rphtml)
+- Html实体编解码：[https://github.com/fefit/htmlentity](https://github.com/fefit/htmlentity)
+
+## 问题 & 意见 & Bugs?
+
+如果您有好的意见、想法、或者使用中遇到bug问题等，欢迎提 [Issue](https://github.com/fefit/visdom/issues) 给我们.
+
+## License
+
+[MIT License](./LICENSE).
