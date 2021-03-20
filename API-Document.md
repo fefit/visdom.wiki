@@ -1,5 +1,3 @@
-# Visdom
-
 ## Usage
 
 main.rs
@@ -35,7 +33,7 @@ fn main()-> Result<(), Box<dyn Error>>{
 }
 ```
 
-## Vis
+## struct vis::Vis
 
 Static method：`load(html: &str) -> Result<Elements, Box<dyn Error>>`
 
