@@ -25,13 +25,15 @@ fn main()-> Result<(), Box<dyn Error>>{
     </html>
   "##;
   // load html
-  let nodes = Vis::load(html)?;
-  let lis_text = nodes.find("#header li").text();
+  let root = Vis::load(html)?;
+  let lis = root.find("#header li");
+  let lis_text = lis.text();
   println!("{}", lis_text);
   // will output "Hello,VisDom"
   Ok(())
 }
 ```
+[Try the example](http://visdom.suchjs.com/#hello)
 
 ## struct vis::Vis
 
