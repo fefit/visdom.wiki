@@ -1,17 +1,6 @@
 # Visdom
 
-[![Build Status](https://travis-ci.org/fefit/visdom.svg?branch=main)](https://travis-ci.com/github/fefit/visdom)
-[![crates.io](https://img.shields.io/crates/v/visdom.svg)](https://crates.io/crates/visdom)
-[![tag](https://img.shields.io/github/v/tag/fefit/visdom.svg?sort=semver)](https://github.com/fefit/visdom/tags)
-[![GitHub license](https://img.shields.io/github/license/fefit/visdom)](https://github.com/fefit/visdom/blob/main/LICENSE)
-
-A server-side html document syntax and operation library written in Rust, it uses apis similar to [jQuery](https://jquery.com), left off the parts thoes only worked in browser(e.g. render and event related methods), and use names with snake-case instead of camel-case in javasript.
-
-It's not only helpful for the working with web scraping, but also supported useful apis to operate `text` nodes, so you can use it to mix your html with dirty html segement to keep away from web scrapers.
-
 ## Usage
-
-[中文 API 文档](https://github.com/fefit/visdom/wiki/%E4%B8%AD%E6%96%87API%E6%96%87%E6%A1%A3)&nbsp;&nbsp;&nbsp;&nbsp;[CHANGELOG](https://github.com/fefit/visdom/blob/main/CHANGELOG.md)&nbsp;&nbsp;&nbsp;&nbsp;[Live Demo](http://visdom.suchjs.com/#selector-id)
 
 main.rs
 
@@ -267,16 +256,3 @@ container.append(&mut third_child);
 </div>
 */
 ```
-
-## Depedencies
-
-- Html Parser：[https://github.com/fefit/rphtml](https://github.com/fefit/rphtml)
-- Html Entity encode and decode：[https://github.com/fefit/htmlentity](https://github.com/fefit/htmlentity)
-
-## Questions & Advices & Bugs?
-
-Welcome to report [Issue](https://github.com/fefit/visdom/issues) to us if you have any question or bug or good advice.
-
-## License
-
-[MIT License](./LICENSE).
