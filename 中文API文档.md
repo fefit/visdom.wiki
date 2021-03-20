@@ -69,7 +69,7 @@ let texts = lis.map(|_index, ele|{
 // 则texts为Vec<String>, ["Hello,", "Vis", "Dom"]
 // 没有被包装的ele元素具备的方法可以查看mesdoc接口方法
 ```
-[运行示例](http://visdom.suchjs.com/#map)
+[运行示例](http://visdom.suchjs.com/#helper/map)
 
 
 ## API
@@ -246,7 +246,7 @@ container.append(&mut third_child);
 </div>
 */
 ```
-[运行示例](http://visdom.suchjs.com/#mutation)
+[运行示例](http://visdom.suchjs.com/#mutation/append)
 
 ## 依赖
 
