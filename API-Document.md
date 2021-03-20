@@ -256,3 +256,4 @@ container.append(&mut third_child);
 </div>
 */
 ```
+[Try the example](http://visdom.suchjs.com/#map)
