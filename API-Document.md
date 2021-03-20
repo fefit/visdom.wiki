@@ -78,7 +78,7 @@ let texts = lis.map(|_index, ele|{
 });
 // now `texts` will be a `Vec<String>`: ["Hello,", "Vis", "Dom"]
 ```
-[Try the example](http://visdom.suchjs.com/#mutation/map)
+[Try the example](http://visdom.suchjs.com/#helper/map)
 
 ## API
 
@@ -257,4 +257,4 @@ container.append(&mut third_child);
 </div>
 */
 ```
-[Try the example](http://visdom.suchjs.com/#mutation)
+[Try the example](http://visdom.suchjs.com/#mutation/append)
