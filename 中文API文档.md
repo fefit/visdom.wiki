@@ -35,13 +35,16 @@ fn main()-> Result<(), Box<dyn Error>>{
     </html>
   "##;
   // load html
-  let nodes = Vis::load(html)?;
-  let lis_text = nodes.find("#header li").text();
+  let root = Vis::load(html)?;
+  let lis = root.find("#header li");
+  let lis_text = lis.text();
   println!("{}", lis_text);
   // 将输出 "Hello,VisDom"
   Ok(())
 }
 ```
+[运行示例](http://visdom.suchjs.com/#hello)
+
 ## Vis
 
 静态方法：`load(html: &str) -> Result<NodeList, Box<dyn Error>>`
@@ -66,6 +69,9 @@ let texts = lis.map(|_index, ele|{
 // 则texts为Vec<String>, ["Hello,", "Vis", "Dom"]
 // 没有被包装的ele元素具备的方法可以查看mesdoc接口方法
 ```
+[运行示例](http://visdom.suchjs.com/#map)
+
+
 ## API
 
 以下 API 接口由 [mesdoc](https://github.com/fefit/mesdoc) 接口库实现，调用对象为`Elements`元素集合。`xxx_by,for_each,map` 方法等的回调参数中`BoxDynElement`,`BoxDynText`具备的方法可以从库中查看。
@@ -240,6 +246,7 @@ container.append(&mut third_child);
 </div>
 */
 ```
+[运行示例](http://visdom.suchjs.com/#mutation)
 
 ## 依赖
 
