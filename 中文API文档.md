@@ -1,10 +1,10 @@
 # Visdom
 
-Visdom 用来解析html文档节点树，并可对节点树采用jquery类似的api来进行操作。API基本和jquery保持一致，除了命名是采用rust中snake-case的方式，代替了jquery使用的camel-case方式。
+Visdom 用来解析html文档节点树，并可对节点树采用jquery类似的api来进行操作。API基本和jquery保持一致，除了函数命名在rust中采用短横杠分割（snake-case）的方式，代替了jquery使用的驼峰（camel-case）方式，另外在jquery中参数支持多种格式的API，在visdom中采用了拆分成一组API的形式。
 
-由于其api与jquery基本类似，所以对于习惯使用jquery的同学非常容易上手。但注意`visdom`并不提供jquery中与渲染、事件等相关的API，因为这些是浏览器为了展现和交互所提供的功能，`visdom`并不提供这样的环境。
+由于其api与jquery基本类似，所以对于习惯使用jquery的同学非常容易上手。但注意`visdom`并不提供也无法提供jquery中与渲染、事件等相关的API，因为这些属于浏览器的功能部分，`visdom`并不能提供这样的环境。
 
-`visdom` 针对文本节点实现了一些文本的操作方法，所以用它来实现网页抓取或者防抓取也是十分方便的。
+此外，`visdom` 针对文本节点实现了选取`texts(0)`、修改`set_html()\set_text()`方法，所以用它来做网页内容的筛选抓取或者更改节点防止被抓取也是十分方便的。
 
 ## 使用方式
 
@@ -18,7 +18,7 @@ use std::error::Error;
 
 fn main()-> Result<(), Box<dyn Error>>{
   let html = r##"
-    <Doctype html>
+    <!DOCTYPE html>
     <html>
       <head>
         <meta charset="utf-8" />
@@ -74,7 +74,6 @@ let texts = lis.map(|_index, ele|{
 
 ## API
 
-以下 API 接口由 [mesdoc](https://github.com/fefit/mesdoc) 接口库实现，调用对象为`Elements`元素集合。`xxx_by,for_each,map` 方法等的回调参数中`BoxDynElement`,`BoxDynText`具备的方法可以从库中查看。
 ### Trait对象方法
 
 | Trait Object                     | Trait          | Inherit    | 文档                                                                                            |
@@ -183,6 +182,7 @@ let texts = lis.map(|_index, ele|{
 | 没有标明返回值的，均返回`Elements`元素集合自身，可以进一步链式调用 |  | |
 | <b>`attr`</b>(attr_name: &str) -> Option&lt;IAttrValue&gt;                         | 获取属性                                                             |  值为 Option<`IAttrValue`> 枚举类型，`IAttrValue` 自身具备`is_true()`,`is_str(&str)`及`to_list()`等方法    |
 | <b>`set_attr`</b>(attr_name: &str, value: Option<&str>) | 设置属性值，当 value 为 None 时，表示设置布尔 true，没有字符串属性值 |      |
+| <b>`has_attr`</b>(attr_name: &str, value: Option<&str>) | 判断节点上是否包含某个属性名为`attr_name`的属性 |      |
 | <b>`remove_attr`</b>(attr_name: &str)                   | 删除属性                                                             |      |
 | <b>`has_class`</b>(class_name: &str) -> bool                    | 判断元素中是否至少有一个元素包含 class 类名，多个 class 用空格隔开                               |      |
 | <b>`add_class`</b>(class_name: &str)                    | 增加 class 类名，多个 class 用空格隔开                               |      |
@@ -250,7 +250,6 @@ container.append(&mut third_child);
 
 ## 依赖
 
-- 选择器及集合操作库：[https://github.com/fefit/mesdoc](https://github.com/fefit/mesdoc)
 - Html解析器：[https://github.com/fefit/rphtml](https://github.com/fefit/rphtml)
 - Html实体编解码：[https://github.com/fefit/htmlentity](https://github.com/fefit/htmlentity)
 
