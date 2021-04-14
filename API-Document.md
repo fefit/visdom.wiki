@@ -8,7 +8,7 @@ use std::error::Error;
 
 fn main()-> Result<(), Box<dyn Error>>{
   let html = r##"
-    <Doctype html>
+    <!DOCTYPE html>
     <html>
       <head>
         <meta charset="utf-8" />
@@ -192,6 +192,7 @@ The following API are inherited from the library [mesdoc](https://github.com/fef
 | :------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-----------------------------------------------------------------------------------------------------------------: |
 | <b>`attr`</b>(attr_name: &str) -> Option&lt;IAttrValue&gt;    | Get an atrribute of key `attr_name`                                                                                                                                              | The return value is an Option Enum `IAttrValue`, `IAttrValue` has `is_true()`, `is_str(&str)`, `to_list()` methods. |
 | <b>`set_attr`</b>(attr_name: &str, value: Option&lt;&str&gt;) | Set an attribute of key `attr_name`，the value is an `Option<&str>`, when the value is `None`，that means the attribute does'n have a string value, it's a bool value of `true`. |                                                                                                                     |
+| <b>`has_attr`</b>(attr_name: &str)                         | Check if has an attribute named `attr_name`.                                                                                                                                          |                                                                                                                     |
 | <b>`remove_attr`</b>(attr_name: &str)                         | Remove an attribute of key `attr_name`.                                                                                                                                          |                                                                                                                     |
 | <b>`has_class`</b>(class_name: &str) -> bool                  | Check if `Self`'s ClassList contains `class_name`, multiple classes can be splitted by whitespaces.                                                                              |                                                                                                                     |
 | <b>`add_class`</b>(class_name: &str)                          | Add class to `Self`'s ClassList, multiple classes can be splitted by whitespaces.                                                                                                |                                                                                                                     |
