@@ -82,8 +82,6 @@ let texts = lis.map(|_index, ele|{
 
 ## API
 
-The following API are inherited from the library [mesdoc](https://github.com/fefit/mesdoc) 。
-
 ### Trait methods
 
 | Instance                      | Trait          | Inherit    | Document                                                                                            |
