@@ -47,11 +47,11 @@ fn main()-> Result<(), BoxDynError>{
 
 ## Vis
 
-静态方法：`load(html: &str) -> Result<NodeList, Box<dyn Error>>`
+静态方法：`load(html: &str) -> Result<NodeList, BoxDynError>`
     
     加载html文档字符串为NodeList元素集合，如果后续对集合的选择器操作中有selector参数错误，错误将不会被捕获，要想捕获错误，请使用`load_catch`方法。
 
-静态方法：`load_catch(html: &str, handle: Box<dyn Fn(Box<dyn Error>)>) -> NodeList`
+静态方法：`load_catch(html: &str, handle: Box<dyn Fn(BoxDynError)>) -> NodeList`
     
     加载html文档字符串为NodeList元素集合，同时设置错误处理方法`handle`，如果你希望在html解析错误、选择器方法中selector书写不正确的情况下能统一被处理，可以使用该方式加载。
 
