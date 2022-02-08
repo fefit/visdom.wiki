@@ -4,9 +4,9 @@ main.rs
 
 ```rust
 use visdom::Vis;
-use std::error::Error;
+use visdom::types::BoxDynError;
 
-fn main()-> Result<(), Box<dyn Error>>{
+fn main()-> Result<(), BoxDynError>{
   let html = r##"
     <!DOCTYPE html>
     <html>
@@ -37,15 +37,15 @@ fn main()-> Result<(), Box<dyn Error>>{
 
 ## struct vis::Vis
 
-Static method：`load(html: &str) -> Result<Elements, Box<dyn Error>>`
+Static method：`load(html: &str) -> Result<Elements, BoxDynError>`
 
     Load the `html` string into an `Elements` collection.
 
-Static method：`load_catch(html: &str, handle: Box<dyn Fn(Box<dyn Error>)>) -> Elements`
+Static method：`load_catch(html: &str, handle: Box<dyn Fn(BoxDynError)>) -> Elements`
 
     Load the `html` string into an `Elements` collection, and use the handle to do with the errors such as html parse error, wrong selectors, this is useful if you don't want the process is paniced by the errors.
 
-Static method：`load_options(html: &str, options: html::ParseOptions) -> Result<Elements, Box<dyn Error>>`
+Static method：`load_options(html: &str, options: html::ParseOptions) -> Result<Elements, BoxDynError>`
 
     This method allowed you to define the parse options when parsing the `html` string into a document tree, the `load` method is just an alias method of this,  with the most compatible parse options parameter.
 
@@ -60,7 +60,7 @@ ParseOptions{
 }
 ```
 
-Static method：`load_options_catch(html: &str, options: html::ParseOptions, handle: Box<dyn Fn(Box<dyn Error>)>) -> Elements`
+Static method：`load_options_catch(html: &str, options: html::ParseOptions, handle: Box<dyn Fn(BoxDynError)>) -> Elements`
 
     It's same as `load` and `load_options` methods, just exposed a parse options parameter so that you can define how to resolve errors when parsing html.
 
@@ -168,6 +168,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`span,a`</b>                        | [MDN Selector list](https://developer.mozilla.org/en-US/docs/Web/CSS/Selector_list)                             |                                                                             |
 | <b>`span.a`</b>                        | Adjoining Selectors                                                                                             | match an element that who's tag type is `span` and also has a class of `.a` |
 | <b>`:empty`</b>                        | [MDN `:empty`](https://developer.mozilla.org/en-US/docs/Web/CSS/:empty)                                         |                              Pseudo Selectors                               |
+| <b>`:root`</b>                        | [MDN `:root`](https://developer.mozilla.org/en-US/docs/Web/CSS/:root)                                         |                                                           |
 | <b>`:first-child`</b>                  | [MDN `:first-child`](https://developer.mozilla.org/en-US/docs/Web/CSS/:first-child)                             |                                                                             |
 | <b>`:last-child`</b>                   | [MDN `:last-child`](https://developer.mozilla.org/en-US/docs/Web/CSS/:last-child)                               |                                                                             |
 | <b>`:only-child`</b>                   | [MDN `:only-child`](https://developer.mozilla.org/en-US/docs/Web/CSS/:only-child)                               |                                                                             |
@@ -180,6 +181,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`:nth-last-of-type(nth)`</b>        | [MDN `:nth-last-of-type()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-last-of-type)                 |                                                                             |
 | <b>`:not(selector)`</b>                | [MDN `:not()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:not)                                           |                                                                             |
 | <b>`:contains(content)`</b>            | Match the element who's `text()` contains the content.                                                          |                                                                             |
+| <b>`:checked`</b>                       | Match checkebox and radio inputs which has a 'checked' attribute, and for select match the option which has a 'selected' attribute or it's the default option.                                                                  |                                                                             |
 | <b>`:header`</b>                       | All title tags，alias of: `h1,h2,h3,h4,h5,h6`.                                                                  |                                                                             |
 | <b>`:input`</b>                        | All form input tags, alias of: `input,select,textarea,button`.                                                  |                                                                             |
 | <b>`:submit`</b>                       | Form submit buttons, alias of: `input\[type="submit"\],button\[type="submit"\]`.                                |                                                                             |
@@ -203,6 +205,7 @@ let texts = lis.map(|_index, ele|{
 | :---------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-----: |
 | <b>`text`</b>() -> &str                   | Get the text of each element in `Self`，the html entity will auto decoded.                                                                                                                                                                                                                                                                      |         |
 | <b>`set_text`</b>(content: &str)          | Set the `Self`'s text, the html entity in `content` will auto encoded.                                                                                                                                                                                                                                                                          |         |
+| <b>`val`</b>()          | Get the form value of input, select, option, textarea.                                                                                                                                                                                                                                                                          |         |
 | <b>`html`</b>()                           | Get the first element in `Self`'s html.                                                                                                                                                                                                                                                                                                         |         |
 | <b>`set_html`</b>(content: &str)          | Set the html to `content` of each element in `Self`.                                                                                                                                                                                                                                                                                            |         |
 | <b>`outer_html`</b>()                     | Get the first element in `Self`'s outer html.                                                                                                                                                                                                                                                                                                   |         |
