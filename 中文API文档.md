@@ -159,7 +159,8 @@ let texts = lis.map(|_index, ele|{
 | <b>`span + a`</b>                      | 相邻元素选择器                                                                                                               |      匹配 span 后面紧邻的兄弟 a 元素      |
 | <b>`span ~ a`</b>                      | 后面兄弟元素选择器                                                                                                           |      匹配 span 后面所有的兄弟 a 元素      |
 | <b>`span.a`</b>                        | 多条件筛选选择器                                                                                                             |    匹配 span 且 class 名包含 a 的元素     |
-| <b>`:empty`</b>                        | 没有子元素的元素                                                                                                             |            以下都为伪类选择器             |
+| <b>`:empty`</b>                        | 没有子元素的元素   
+| <b>`:root`</b>                        | 返回文档的html根元素                                                                                                             |            以下都为伪类选择器             |
 | <b>`:first-child`</b>                  | 第一个子元素                                                                                                                 |                                           |
 | <b>`:last-child`</b>                   | 最后一个子元素                                                                                                               |                                           |
 | <b>`:only-child`</b>                   | 唯一子元素                                                                                                                   |                                           |
