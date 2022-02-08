@@ -14,9 +14,9 @@ main.rs
 
 ```rust
 use visdom::Vis;
-use std::error::Error;
+use visdom::types::BoxDynError;
 
-fn main()-> Result<(), Box<dyn Error>>{
+fn main()-> Result<(), BoxDynError>{
   let html = r##"
     <!DOCTYPE html>
     <html>
@@ -171,6 +171,7 @@ let texts = lis.map(|_index, ele|{
 | <b>`:nth-of-type(nth)`</b>             | 子元素中标签<按标签名>出现顺序符合数列值的元素                                                                               |                                           |
 | <b>`:nth-last-of-type(nth)`</b>        | 同上，但出现顺序从最后一个元素往前数                                                                                         |                                           |
 | <b>`:not(selector)`</b>                | 匹配不符合 selector 选择器的元素                                                                                             |                                           |
+| <b>`:checked`</b>                       | 表单选中元素，针对select内的option 及 input\[type="radio"\],input\[type="checkbox"\]元素                                                          |                                           |
 | <b>`:header`</b>                       | 所有标题元素，h1,h2,h3,h4,h5,h6 的别名                                                                                       |                                           |
 | <b>`:input`</b>                        | 所有表单元素，input,select,textarea,button 的别名                                                                            |                                           |
 | <b>`:submit`</b>                       | 表单提交按钮，input\[type="submit"\],button\[type="submit"\] 的别名                                                          |                                           |
@@ -195,6 +196,7 @@ let texts = lis.map(|_index, ele|{
 | :------------------------------ | :---------------------------------------------- | :--: |
 | <b>`text`</b>()->&str                | 获取所有元素的文本内容，实体将会自动 decode     |      |
 | <b>`set_text`</b>(content: &str) | 设置元素的内容为 content 文本<自动 encode 实体> |      |
+| <b>`val`</b>()->IFormValue                | 获取select选中option,option,input,textarea等的值     |      |
 | <b>`html`</b>()->&str                 | 获取第一个元素的 html 文档内容                  |      |
 | <b>`set_html`</b>(content: &str) | 设置元素的子节点为 content 解析后的子节点       |      |
 | <b>`outer_html`</b>()->&str           | 获取第一个元素的 html 文档内容，包含节点本身    |      |
